@@ -1,9 +1,11 @@
 /*
- * @Description: In User Settings Edit
- * @Author: your name
- * @Date: 2019-10-08 09:35:07
- * @LastEditTime: 2019-10-11 16:25:04
- * @LastEditors: Please set LastEditors
+ * BalanceCar.h : asservissement d'equilibre.
+ * balanceCar() est appelee toutes les 5 ms par le Timer2 (MsTimer2) :
+ *  1. lecture de la centrale MPU6050 et calcul de l'angle (filtre de Kalman) ;
+ *  2. regulateur PD d'angle ;
+ *  3. une fois sur 8 (40 ms) : regulateur PI de vitesse (codeurs) et rotation (gyroscope Z) ;
+ *  4. ecriture des PWM et du sens de chaque moteur, ou arret si le robot est tombe.
+ * Code de regulation identique au firmware d'origine.
  */
 #include "MsTimer2.h"
 #include "KalmanFilter.h"
@@ -14,6 +16,7 @@
 MPU6050 mpu;
 KalmanFilter kalmanfilter;
 
+// Impulsions des codeurs comptees par interruption (voie A uniquement)
 volatile unsigned long encoder_count_right_a = 0;
 volatile unsigned long encoder_count_left_a = 0;
 int16_t ax, ay, az, gx, gy, gz;
@@ -34,6 +37,7 @@ float kalmanfilter_angle;
 const float balance_angle_min = -ANGLE_LIMITE_DEG;
 const float balance_angle_max = ANGLE_LIMITE_DEG;
 
+// Arret des moteurs (PWM a 0, pont en H valide)
 void carStop()
 {
   digitalWrite(AIN1, HIGH);
@@ -61,7 +65,7 @@ void carBack(unsigned char speed)
 
 void balanceCar()
 {
-  sei();
+  sei(); // reautorise les interruptions : necessaire pour la lecture I2C (Wire) dans l'ISR
   encoder_left_pulse_num_speed += pwm_left < 0 ? -encoder_count_left_a : encoder_count_left_a;
   encoder_right_pulse_num_speed += pwm_right < 0 ? -encoder_count_right_a : encoder_count_right_a;
   encoder_count_left_a = 0;

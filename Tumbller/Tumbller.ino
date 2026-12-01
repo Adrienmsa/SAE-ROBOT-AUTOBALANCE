@@ -1,9 +1,21 @@
 /*
- * @Description: In User Settings Edit
- * @Author: your name
- * @Date: 2019-09-12 14:51:36
- * @LastEditTime: 2019-10-11 16:39:57
- * @LastEditors: Please set LastEditors
+ * SAE 3.2 - Robot auto-equilibre ELEGOO Tumbller V1.1 - Groupe A
+ * Firmware epure a partir du firmware d'origine ELEGOO (20191012).
+ *
+ * Fonctions conservees : equilibre, surveillance batterie, LED d'etat,
+ * mesure de distance par ultrasons (pour le jalon 3).
+ * Fonctions supprimees : modes suivi et evitement, capteurs IR lateraux,
+ * animations LED, commandes Bluetooth, bouton MODE.
+ *
+ * Organisation :
+ *  - config.h      : constantes reglables (gains, seuils, delais)
+ *  - Pins.h        : affectation des broches
+ *  - mode.h        : etats de mouvement du robot
+ *  - BalanceCar.h  : asservissement d'equilibre (interruption toutes les 5 ms)
+ *  - Rgb.h         : LED d'etat
+ *  - Ultrasonic.h  : mesure de distance
+ *  - voltage.h     : surveillance de la tension batterie
+ * L'ordre des #include ci-dessous compte : chaque fichier utilise ceux d'avant.
  */
 #include <Arduino.h>
 #include "PinChangeInt.h"
@@ -15,8 +27,9 @@
 #include "Ultrasonic.h"
 #include "voltage.h"
 
-unsigned long start_prev_time = 0;
+unsigned long start_prev_time = 0; // instant de reference des transitions STOP et START
 
+// Machine a etats de mouvement : consignes de vitesse et transitions STOP / START
 void setMotionState()
 {
   switch (motion_mode)
@@ -84,6 +97,7 @@ void setup()
   start_prev_time = millis();
   carInitialize();
 }
+// Taches de fond, sans contrainte de temps (l'equilibre tourne dans l'interruption)
 void loop()
 {
   getDistance();
@@ -98,6 +112,7 @@ void loop()
     Serial.println(kalmanfilter.angle);
   }
 #endif
+  // Sequence de demarrage d'origine : arret pendant les 10 premieres ms
   static unsigned long start_time;
   if (millis() - start_time < 10)
   {

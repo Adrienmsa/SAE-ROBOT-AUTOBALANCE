@@ -1,6 +1,7 @@
 #ifndef Pins_h
 #define Pins_h
 
+// Affectation des broches (schema BalanceCarRobot-SCH-V06)
 #define VOL_MEASURE_PIN A2
 #define ECHO_PIN A3
 #define TRIG_PIN 11
