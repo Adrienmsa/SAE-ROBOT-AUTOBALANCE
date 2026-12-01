@@ -8,6 +8,7 @@
 #include <Arduino.h>
 #include "PinChangeInt.h"
 #include "Pins.h"
+#include "config.h"
 #include "mode.h"
 #include "BalanceCar.h"
 #include "Rgb.h"
@@ -15,34 +16,33 @@
 #include "voltage.h"
 
 unsigned long start_prev_time = 0;
-boolean carInitialize_en = true;
 
 void setMotionState()
 {
   switch (motion_mode)
   {
   case FORWARD:
-    setting_car_speed = 40;
+    setting_car_speed = VITESSE_AVANCE;
     setting_turn_speed = 0;
     break;
   case BACKWARD:
-    setting_car_speed = -40;
+    setting_car_speed = -VITESSE_AVANCE;
     setting_turn_speed = 0;
     break;
   case TURNLEFT:
     setting_car_speed = 0;
-    setting_turn_speed = 50;
+    setting_turn_speed = VITESSE_ROTATION;
     break;
   case TURNRIGHT:
     setting_car_speed = 0;
-    setting_turn_speed = -50;
+    setting_turn_speed = -VITESSE_ROTATION;
     break;
   case STANDBY:
     setting_car_speed = 0;
     setting_turn_speed = 0;
     break;
   case STOP:
-    if (millis() - start_prev_time > 1000)
+    if (millis() - start_prev_time > DELAI_STOP_VERS_EQUILIBRE_MS)
     {
       if (balance_angle_min <= kalmanfilter_angle && kalmanfilter_angle <= balance_angle_max)
       {
@@ -52,7 +52,7 @@ void setMotionState()
     }
     break;
   case START:
-    if (millis() - start_prev_time > 2000)
+    if (millis() - start_prev_time > DELAI_START_MS)
     {
       if (balance_angle_min <= kalmanfilter_angle && kalmanfilter_angle <= balance_angle_max)
       {
@@ -89,9 +89,9 @@ void loop()
   getDistance();
   voltageMeasure();
   setMotionState();
-  rgb.blink(100);
+  rgb.blink(PERIODE_CLIGNOTEMENT_MS);
   static unsigned long print_time;
-  if (millis() - print_time > 100)
+  if (millis() - print_time > PERIODE_AFFICHAGE_MS)
   {
     print_time = millis();
     Serial.println(kalmanfilter.angle);
@@ -102,7 +102,7 @@ void loop()
     motion_mode = STOP;
     carStop();
   }
-  if (millis() - start_time == 2000) // passage en mode START, comme l'ancienne commande '5'
+  if (millis() - start_time == INSTANT_DEMARRAGE_MS) // passage en mode START, comme l'ancienne commande '5'
   {
     if (millis() - start_prev_time > 500 && kalmanfilter_angle >= balance_angle_min)
     {

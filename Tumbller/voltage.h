@@ -6,11 +6,11 @@ void voltageInit()
 }
 void voltageMeasure() //测量电压
 {
-  if (millis() - vol_measure_time > 1000) //每1000毫秒测量一次
+  if (millis() - vol_measure_time > PERIODE_MESURE_TENSION_MS)
   {
     vol_measure_time = millis();
-    double voltage = (analogRead(VOL_MEASURE_PIN) * 1.1 / 1024) * ((10 + 1.5) / 1.5); //读取电压值
-    if (voltage > 7.8)                                                                //电池供电
+    double voltage = (analogRead(VOL_MEASURE_PIN) * VREF_ADC_V / 1024) * ((R_HAUT_KOHM + R_BAS_KOHM) / R_BAS_KOHM);
+    if (voltage > TENSION_PLEINE_V)                                                                //电池供电
     {
       if (low_voltage_flag == 1)
       {
@@ -21,7 +21,7 @@ void voltageMeasure() //测量电压
     }
     else
     {
-      if (voltage < 7.0) //The battery is low in power and needs to be charged.
+      if (voltage < TENSION_COUPURE_V) //The battery is low in power and needs to be charged.
       {
         motion_mode = STOP;
         digitalWrite(STBY_PIN,LOW);
