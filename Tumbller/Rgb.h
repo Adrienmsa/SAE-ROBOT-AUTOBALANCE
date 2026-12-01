@@ -90,30 +90,6 @@ public:
     setColorOld(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
   }
 
-  void flashBlueColorFront() // bleu clignotant a l'avant
-  {
-    setColorNew(0, 0, 0, 0, 0, 0, 0, 0, 255, 0, 0, 255);
-    setColorOld(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-  }
-
-  void flashBlueColorback() // bleu clignotant a l'arriere
-  {
-    setColorNew(0, 0, 255, 0, 0, 255, 0, 0, 0, 0, 0, 0);
-    setColorOld(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-  }
-
-  void flashBlueColorLeft() // bleu clignotant a gauche
-  {
-    setColorNew(0, 0, 0, 0, 0, 255, 0, 0, 255, 0, 0, 0);
-    setColorOld(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-  }
-
-  void flashBlueColorRight() // bleu clignotant a droite
-  {
-    setColorNew(0, 0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 255);
-    setColorOld(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-  }
-
 private:
   unsigned char delay_flag = 0;
   unsigned long previous_millis = 0;

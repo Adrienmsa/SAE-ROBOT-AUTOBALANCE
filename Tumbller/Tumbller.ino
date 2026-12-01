@@ -9,7 +9,6 @@
 #include "PinChangeInt.h"
 #include "Pins.h"
 #include "mode.h"
-#include "Command.h"
 #include "BalanceCar.h"
 #include "Rgb.h"
 #include "Ultrasonic.h"
@@ -75,70 +74,11 @@ void setMotionState()
   }
 }
 
-void keyEventHandle()
-{
-  if (key_value != '\0')
-  {
-    key_flag = key_value;
-
-    switch (key_value)
-    {
-    case 's':
-      rgb.lightOff();
-      motion_mode = STANDBY;
-      break;
-    case 'f':
-      rgb.flashBlueColorFront();
-      motion_mode = FORWARD;
-      break;
-    case 'b':
-      rgb.flashBlueColorback();
-      motion_mode = BACKWARD;
-      break;
-    case 'l':
-      rgb.flashBlueColorLeft();
-      motion_mode = TURNLEFT;
-      break;
-    case 'i':
-      rgb.flashBlueColorRight();
-      motion_mode = TURNRIGHT;
-      break;
-    case '4':
-      motion_mode = STOP;
-      carBack(110);
-      delay((kalmanfilter_angle - 30) * (kalmanfilter_angle - 30) / 8);
-      carStop();
-      start_prev_time = millis();
-      rgb.brightRedColor();
-      break;
-    case '5':
-      if (millis() - start_prev_time > 500 && kalmanfilter_angle >= balance_angle_min)
-      {
-        start_prev_time = millis();
-        motion_mode = START;
-      }
-      motion_mode = START;
-      break;
-    case '*':
-      break;
-    case '#':
-      break;
-    default:
-      break;
-    }
-    if (key_flag == key_value)
-    {
-      key_value = '\0';
-    }
-  }
-}
-
 void setup()
 {
 
   Serial.begin(9600);
   ultrasonicInit();
-  keyInit();
   rgb.initialize();
   voltageInit();
   start_prev_time = millis();
@@ -146,9 +86,6 @@ void setup()
 }
 void loop()
 {
-  getKeyValue();
-  getBluetoothData();
-  keyEventHandle();
   getDistance();
   voltageMeasure();
   setMotionState();
@@ -165,8 +102,12 @@ void loop()
     motion_mode = STOP;
     carStop();
   }
-  if (millis() - start_time == 2000) // Enter the pendulum, the car balances...
+  if (millis() - start_time == 2000) // passage en mode START, comme l'ancienne commande '5'
   {
-    key_value = '5';
+    if (millis() - start_prev_time > 500 && kalmanfilter_angle >= balance_angle_min)
+    {
+      start_prev_time = millis();
+    }
+    motion_mode = START;
   }
 }

@@ -14,5 +14,4 @@
 #define ENCODER_LEFT_A_PIN 2
 #define ENCODER_RIGHT_A_PIN 4
 #define IR_SEND_PIN 9
-#define KEY_MODE 10
 #endif

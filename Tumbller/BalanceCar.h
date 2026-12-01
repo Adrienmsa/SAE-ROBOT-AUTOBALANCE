@@ -109,20 +109,13 @@ void balanceCar()
     carStop();
   }
 
-  if (motion_mode == STOP && key_flag != '4')
+  if (motion_mode == STOP)
   {
     car_speed_integeral = 0;
     setting_car_speed = 0;
     pwm_left = 0;
     pwm_right = 0;
     carStop();
-  }
-  else if (motion_mode == STOP)
-  {
-    car_speed_integeral = 0;
-    setting_car_speed = 0;
-    pwm_left = 0;
-    pwm_right = 0;
   }
   else
   {
