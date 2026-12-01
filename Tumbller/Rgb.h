@@ -48,7 +48,6 @@ public:
       {
         motion_mode = STANDBY;
         lightOff();
-        function_mode = IDLE;
         return true;
       }
     }

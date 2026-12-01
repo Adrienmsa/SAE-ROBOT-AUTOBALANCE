@@ -18,129 +18,25 @@
 unsigned long start_prev_time = 0;
 boolean carInitialize_en = true;
 
-void functionMode()
-{
-  switch (function_mode)
-  {
-  case IDLE:
-    break;
-  case IRREMOTE:
-    break;
-  case OBSTACLE:
-    obstacleAvoidanceMode();
-    break;
-  case FOLLOW:
-    followMode();
-    break;
-  case BLUETOOTH:
-    break;
-  case FOLLOW2:
-    followMode2();
-    break;
-  default:
-    break;
-  }
-}
-
 void setMotionState()
 {
   switch (motion_mode)
   {
   case FORWARD:
-    switch (function_mode)
-    {
-    case FOLLOW:
-      setting_car_speed = 20;
-      setting_turn_speed = 0;
-      break;
-    case FOLLOW2:
-      setting_car_speed = 20;
-      setting_turn_speed = 0;
-      break;
-    case BLUETOOTH:
-      setting_car_speed = 80;
-      break;
-    case IRREMOTE:
-      setting_car_speed = 80;
-      setting_turn_speed = 0;
-      break;
-    default:
-      setting_car_speed = 40;
-      setting_turn_speed = 0;
-      break;
-    }
+    setting_car_speed = 40;
+    setting_turn_speed = 0;
     break;
   case BACKWARD:
-    switch (function_mode)
-    {
-    case FOLLOW:
-      setting_car_speed = -20;
-      setting_turn_speed = 0;
-      break;
-    case FOLLOW2:
-      setting_car_speed = -20;
-      setting_turn_speed = 0;
-      break;
-    case BLUETOOTH:
-      setting_car_speed = -80;
-      break;
-    case IRREMOTE:
-      setting_car_speed = -80;
-      setting_turn_speed = 0;
-      break;
-    default:
-      setting_car_speed = -40;
-      setting_turn_speed = 0;
-      break;
-    }
+    setting_car_speed = -40;
+    setting_turn_speed = 0;
     break;
   case TURNLEFT:
-    switch (function_mode)
-    {
-    case FOLLOW:
-      setting_car_speed = 0;
-      setting_turn_speed = 50;
-      break;
-    case FOLLOW2:
-      setting_car_speed = 0;
-      setting_turn_speed = 50;
-      break;
-    case BLUETOOTH:
-      setting_turn_speed = 80;
-      break;
-    case IRREMOTE:
-      setting_car_speed = 0;
-      setting_turn_speed = 80;
-      break;
-    default:
-      setting_car_speed = 0;
-      setting_turn_speed = 50;
-      break;
-    }
+    setting_car_speed = 0;
+    setting_turn_speed = 50;
     break;
   case TURNRIGHT:
-    switch (function_mode)
-    {
-    case FOLLOW:
-      setting_car_speed = 0;
-      setting_turn_speed = -50;
-      break;
-    case FOLLOW2:
-      setting_car_speed = 0;
-      setting_turn_speed = -50;
-      break;
-    case BLUETOOTH:
-      setting_turn_speed = -80;
-      break;
-    case IRREMOTE:
-      setting_car_speed = 0;
-      setting_turn_speed = -80;
-      break;
-    default:
-      setting_car_speed = 0;
-      setting_turn_speed = -50;
-      break;
-    }
+    setting_car_speed = 0;
+    setting_turn_speed = -50;
     break;
   case STANDBY:
     setting_car_speed = 0;
@@ -149,7 +45,6 @@ void setMotionState()
   case STOP:
     if (millis() - start_prev_time > 1000)
     {
-      function_mode = IDLE;
       if (balance_angle_min <= kalmanfilter_angle && kalmanfilter_angle <= balance_angle_max)
       {
         motion_mode = STANDBY;
@@ -208,16 +103,6 @@ void keyEventHandle()
       rgb.flashBlueColorRight();
       motion_mode = TURNRIGHT;
       break;
-    case '1':
-      function_mode = FOLLOW;
-      follow_flag = 0;
-      follow_prev_time = millis();
-      break;
-    case '2':
-      function_mode = OBSTACLE;
-      obstacle_avoidance_flag = 0;
-      obstacle_avoidance_prev_time = millis();
-      break;
     case '3':
     rgb_loop:
       key_value = '\0';
@@ -260,7 +145,6 @@ void keyEventHandle()
       }
       break;
     case '4':
-      function_mode = IDLE;
       motion_mode = STOP;
       carBack(110);
       delay((kalmanfilter_angle - 30) * (kalmanfilter_angle - 30) / 8);
@@ -306,11 +190,6 @@ void keyEventHandle()
       rgb.setBrightness(rgb.brightness);
       rgb.show();
       break;
-    case '0':
-      function_mode = FOLLOW2;
-      follow_flag = 0;
-      follow_prev_time = millis();
-      break;
     case '*':
       break;
     case '#':
@@ -344,7 +223,6 @@ void loop()
   getDistance();
   voltageMeasure();
   setMotionState();
-  functionMode();
   checkObstacle();
   rgb.blink(100);
   static unsigned long print_time;
@@ -356,7 +234,6 @@ void loop()
   static unsigned long start_time;
   if (millis() - start_time < 10)
   {
-    function_mode = IDLE;
     motion_mode = STOP;
     carStop();
   }
