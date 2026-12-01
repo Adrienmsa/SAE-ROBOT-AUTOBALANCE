@@ -8,7 +8,6 @@
 #include "MsTimer2.h"
 #include "KalmanFilter.h"
 #include "I2Cdev.h"
-//#include "MPU6050_6Axis_MotionApps20.h"
 
 #include "MPU6050.h"
 #include "Wire.h"
@@ -43,8 +42,6 @@ int setting_turn_speed = 0;
 double pwm_left = 0;
 double pwm_right = 0;
 float kalmanfilter_angle;
-// char balance_angle_min = -27;
-// char balance_angle_max = 27;
 char balance_angle_min = -22;
 char balance_angle_max = 22;
 
