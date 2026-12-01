@@ -56,6 +56,11 @@ const unsigned long DELAI_STOP_VERS_EQUILIBRE_MS = 1000;  // en STOP : reprise d
 const unsigned long DELAI_START_MS = 2000;                 // en START : verification de l'angle apres 2 s
 const unsigned long INSTANT_DEMARRAGE_MS = 2000;           // passage automatique en START 2 s apres la mise sous tension
 
+// ---- Affichage de l'angle sur le port serie (moniteur serie, 9600 bauds) ----
+// 1 = l'angle est envoye toutes les 100 ms (utile pour les tests au PC)
+// 0 = rien n'est envoye : a mettre au jalon 3, le port serie servira a l'ESP32
+#define AFFICHAGE_ANGLE_SERIE 1
+
 // ---- Divers ----
 const unsigned long PERIODE_CLIGNOTEMENT_MS = 100;
 const unsigned long PERIODE_ULTRASONS_MS = 50;

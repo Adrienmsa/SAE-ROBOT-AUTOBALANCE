@@ -90,12 +90,14 @@ void loop()
   voltageMeasure();
   setMotionState();
   rgb.blink(PERIODE_CLIGNOTEMENT_MS);
+#if AFFICHAGE_ANGLE_SERIE
   static unsigned long print_time;
   if (millis() - print_time > PERIODE_AFFICHAGE_MS)
   {
     print_time = millis();
     Serial.println(kalmanfilter.angle);
   }
+#endif
   static unsigned long start_time;
   if (millis() - start_time < 10)
   {
