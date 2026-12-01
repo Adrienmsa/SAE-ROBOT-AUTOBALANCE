@@ -103,47 +103,6 @@ void keyEventHandle()
       rgb.flashBlueColorRight();
       motion_mode = TURNRIGHT;
       break;
-    case '3':
-    rgb_loop:
-      key_value = '\0';
-      rgb.flag++;
-      if (rgb.flag > 6)
-      {
-        rgb.flag = 1;
-      }
-      switch (rgb.flag)
-      {
-      case 0:
-        break;
-      case 1:
-        if (rgb.theaterChaseRainbow(50) && key_value == '3')
-          goto rgb_loop;
-        break;
-      case 2:
-        if (rgb.rainbowCycle(20) && key_value == '3')
-          goto rgb_loop;
-        break;
-      case 3:
-        if (rgb.theaterChase(127, 127, 127, 50) && key_value == '3')
-          goto rgb_loop;
-        break;
-      case 4:
-        if (rgb.rainbow(20) && key_value == '3')
-          goto rgb_loop;
-        break;
-      case 5:
-        if (rgb.whiteOverRainbow(20, 30, 4) && key_value == '3')
-          goto rgb_loop;
-        break;
-      case 6:
-        if (rgb.rainbowFade2White(3, 50, 50) && key_value == '3')
-          goto rgb_loop;
-        break;
-        break;
-      default:
-        break;
-      }
-      break;
     case '4':
       motion_mode = STOP;
       carBack(110);
@@ -159,36 +118,6 @@ void keyEventHandle()
         motion_mode = START;
       }
       motion_mode = START;
-      break;
-    case '6':
-      rgb.brightness = 50;
-      rgb.setBrightness(rgb.brightness);
-      rgb.show();
-      break;
-    case '7':
-      rgb.brightRedColor();
-      rgb.brightness -= 25;
-      if (rgb.brightness <= 0)
-      {
-        rgb.brightness = 0;
-      }
-      rgb.setBrightness(rgb.brightness);
-      rgb.show();
-      break;
-    case '8':
-      rgb.brightRedColor();
-      rgb.brightness += 25;
-      if (rgb.brightness >= 255)
-      {
-        rgb.brightness = 255;
-      }
-      rgb.setBrightness(rgb.brightness);
-      rgb.show();
-      break;
-    case '9':
-      rgb.brightness = 0;
-      rgb.setBrightness(rgb.brightness);
-      rgb.show();
       break;
     case '*':
       break;
