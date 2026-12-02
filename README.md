@@ -23,5 +23,5 @@ Chaque dossier a son propre README avec les détails.
 ## Avancement
 
 - [x] Jalon 1 : analyse du robot d'origine
-- [x] Firmware épuré : le robot ne fait plus qu'une chose, tenir l'équilibre sur place
-- [ ] Jalon 3 : retour des déplacements, pilotés par un ESP32
+- [ ] Firmware épuré : le robot ne fait plus qu'une chose, tenir l'équilibre sur place
+- [ ] Jalon 3 : retour des déplacements
