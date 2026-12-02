@@ -2,11 +2,19 @@
 
 Firmware d'origine ELEGOO (archive `Tumbller_Code_20191012`) épuré pas à pas. La régulation d'équilibre n'a pas été modifiée.
 
-## Ouvrir et téléverser
+## Télécharger et ouvrir le code
 
-1. Ouvrir `Tumbller/Tumbller.ino` dans l'Arduino IDE (le dossier doit garder le nom `Tumbller`).
-2. Carte : Arduino Nano. Processeur : ATmega328P, ou « ATmega328P (Old Bootloader) » si le téléversement échoue.
-3. Téléverser, batterie éteinte.
+1. Dans ce dossier GitHub, cliquer sur `Tumbller_epure_git.zip`, puis sur l'icône **Download raw file** (flèche vers le bas, en haut à droite du fichier).
+2. Dans l'Explorateur Windows, faire un **clic droit sur le ZIP → Extraire tout… → Extraire**.
+   ⚠️ Ne pas ouvrir le ZIP par double-clic pour lancer `Tumbller.ino` depuis l'archive : l'IDE ne verrait pas les autres fichiers et la compilation échouerait.
+3. Ouvrir le dossier extrait et aller dans :
+   `Tumbller_epure_git/Tumbller/`
+   Ce dossier doit contenir `Tumbller.ino` **et** tous les fichiers `.h` / `.cpp` (MPU6050, KalmanFilter, MsTimer2, Pins, config, etc.).
+4. Double-cliquer sur `Tumbller.ino` pour l'ouvrir dans l'Arduino IDE. Le dossier doit garder le nom `Tumbller`, sinon l'IDE propose de le déplacer.
+5. Dans **Outils**, choisir la carte **Arduino Nano**, le processeur **ATmega328P** (ou **ATmega328P (Old Bootloader)** si le téléversement échoue), puis le bon port COM.
+6. Téléverser, batterie éteinte.
+
+> Astuce : si l'IDE affiche des erreurs de chemin, copier le dossier `Tumbller/` vers un chemin court sans accents ni espaces (ex. `C:\Arduino\Tumbller\`).
 
 ## Comportement attendu
 
