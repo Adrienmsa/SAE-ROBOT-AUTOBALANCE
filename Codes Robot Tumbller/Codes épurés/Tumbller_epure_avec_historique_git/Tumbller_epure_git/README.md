@@ -1,6 +1,6 @@
 # SAÉ 3.2 – Firmware épuré du robot Tumbller (groupe A)
 
-Firmware d'origine ELEGOO (archive `Tumbller_Code_20191012`) épuré pas à pas. La régulation d'équilibre n'a pas été modifiée.
+Firmware d'origine ELEGOO (archive `Tumbller_epure_git`) épuré pas à pas. La régulation d'équilibre n'a pas été modifiée.
 
 ## Télécharger et ouvrir le code
 
