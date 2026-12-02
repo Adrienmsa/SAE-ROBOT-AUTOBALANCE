@@ -35,7 +35,7 @@ Ce dossier contient les livrables du **jalon 1**. Ce jalon sert à faire l'état
 
 - **Jalon 1** (ce dossier) : analyse et état des lieux du robot d'origine.
 - **Jalon 2** : firmware épuré, qui ne garde que la fonction d'équilibre (voir `Codes Robot Tumbller/Codes épurés`).
-- **Jalon 3** : retour des déplacements, pilotés par un ESP32.
+- **Jalon 3** : retour des déplacements.
 
 ## Règles de gestion du dossier
 
