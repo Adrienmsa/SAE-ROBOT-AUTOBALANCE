@@ -23,7 +23,8 @@ Firmware d'origine ELEGOO (archive `Tumbller_epure_git`) épuré pas à pas. La 
 - Batterie entre 7,0 et 7,8 V, robot à l'arrêt : LED rouges clignotantes. Sous 7,0 V : moteurs coupés.
 - Moniteur série à 9600 bauds : l'angle s'affiche toutes les 100 ms (option `AFFICHAGE_ANGLE_SERIE` dans `config.h`).
 
-Ce qui ne marche plus, volontairement : commandes Bluetooth, bouton MODE, modes suivi et évitement, animations LED, relevage par la commande 4. Le robot tient l'équilibre sur place ; les déplacements reviendront au jalon 3 par l'ESP32.
+Ce qui ne marche plus, volontairement : commandes Bluetooth, bouton MODE, modes suivi et évitement, animations LED, relevage par la commande 4. Le robot tient l'équilibre sur place, sans aucun déplacement.
+
 
 ## Historique (un commit par étape)
 
