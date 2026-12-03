@@ -119,8 +119,15 @@ void loop()
     motion_mode = STOP;
     carStop();
   }
-  if (millis() - start_time == INSTANT_DEMARRAGE_MS) // passage en mode START, comme l'ancienne commande '5'
+  // Passage en mode START (balancier de relevage), comme l'ancienne commande '5'.
+  // Le code d'origine testait millis() - start_time == 2000 : si loop() ne tournait pas
+  // pendant cette milliseconde precise (par exemple parce que l'interruption d'equilibre
+  // l'occupait), le passage en START n'avait jamais lieu et le robot restait immobile.
+  // Correction : test >= et drapeau pour ne l'executer qu'une seule fois.
+  static bool demarrage_fait = false;
+  if (!demarrage_fait && millis() - start_time >= INSTANT_DEMARRAGE_MS)
   {
+    demarrage_fait = true;
     if (millis() - start_prev_time > 500 && kalmanfilter_angle >= balance_angle_min)
     {
       start_prev_time = millis();
